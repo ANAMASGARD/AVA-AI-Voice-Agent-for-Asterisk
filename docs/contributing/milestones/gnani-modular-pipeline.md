@@ -20,7 +20,7 @@ Deliver three independently testable PRs from upstream main. Operators can adopt
 
 | Branch | Proposed PR title | Scope |
 | --- | --- | --- |
-| `feat/gnani-evon-chat` | Add Gnani Evon to modular chat providers | Add a preset for the existing Chat Completions implementation, preserve tool permissions and use a bounded chat request for explicit connection testing. Do not send a billable prompt at startup. |
+| `feat/gnani-evon-chat` | [Fix Gnani Evon verification for OpenAI-compatible chat (draft PR #1000)](https://github.com/hkjarral/AVA-AI-Voice-Agent-for-Asterisk/pull/1000) | Reuse the existing OpenAI-Compatible subtype and tool permissions. Send a bounded chat request only for an operator-initiated connection test. |
 | `feat/gnani-prisma-stt` | Add Gnani Prisma streaming transcription | Use the [Prisma WebSocket](https://docs.gnani.ai/api/STT/stt-websocket.md) for live audio. Reframe AVA's mono PCM16LE at 16 kHz into 1,024-byte messages. Check the rate echoed on connection. Surface final text once, release resources on hangup and handle service limits explicitly. Use [REST](https://docs.gnani.ai/api/STT/speech-to-text.md) for buffered turns up to 30 seconds. |
 | `feat/gnani-timbre-tts` | Add Gnani Timbre streaming speech synthesis | Use [Timbre SSE](https://docs.gnani.ai/api/TTS/tts-sse.md) to yield audio as it arrives, for greetings and replies. Request the [encoding](https://docs.gnani.ai/api/TTS/audio-formats.md) required for the call. Distinguish completion, provider errors and premature disconnects. Cancel playback and close the response on interruption. |
 
@@ -28,11 +28,11 @@ No additional service is required on the operator's machine. The official Gnani 
 
 ### Operator settings and interfaces
 
-Add a subtype for each supported role under **Providers → Modular**, and expose saved instances in the corresponding **Pipelines** picker. The Agent selects that pipeline. Use the existing per-instance credential control with the option to resolve `GNANI_API_KEY` from the engine environment. Never put a literal key in YAML. Keep existing instance credentials bound to their destination. Use the documented HTTPS/WSS origins and disable credential-bearing redirects.
+Use the existing OpenAI-Compatible subtype for Evon and add Prisma and Timbre subtypes under **Providers → Modular**. Expose saved instances in the corresponding **Pipelines** picker. The Agent selects that pipeline. Use the existing per-instance credential control with the option to resolve `GNANI_API_KEY` from the engine environment. Never put a literal key in YAML. Keep existing instance credentials bound to their destination. Use the documented HTTPS/WSS origins and disable credential-bearing redirects.
 
 | Role | Settings | Validation |
 | --- | --- | --- |
-| LLM | Default to `evon-v3.5` at `https://api.vachana.ai/v1`. Default reasoning effort to `none` for phone latency. | Preserve ordinary and streaming replies, usage when available, and tool calls even when the finish reason is `stop`. A sample reply verifies inference. |
+| LLM | Set the existing chat model to `evon-v3.5`, base URL to `https://api.vachana.ai/v1` and reasoning effort to `none` for phone latency. | Preserve ordinary and streaming replies, usage when available, and tool calls even when the finish reason is `stop`. A sample reply verifies inference. |
 | STT | Choose `prisma-v3.0` or `prisma-v2.5` and language. Default to v3.0. | v2.5 requires one supported language. v3.0 also supports automatic detection. Explain mode and limits in field help. Never silently discard audio beyond a REST limit. |
 | TTS | Choose `timbre-v3.0` or `timbre-v2.5`, language and a voice from that model. Default to v3.0. | Reject mismatched model/voice pairs before saving. Use the existing pipeline audio format. Cover 8 kHz G.711 and 16 kHz linear PCM. Verify sample output before claiming synthesis works. |
 
@@ -57,6 +57,7 @@ Vendor protocol checks on December 10 used synthetic English speech and a Gnani 
 | Official `gnani-mcp` synthesis | Both Timbre versions produced non-silent mono 16 kHz WAVs. Tested Shivani on v3.0 and Kaveri on v2.5. |
 | Timbre SSE → Prisma WebSocket | At v3.0, a 16 kHz PCM stream transcribed correctly. At v2.5, 8 kHz µ-law output decoded and resampled to AVA's 16 kHz input also transcribed correctly. One v2.5 handshake requesting 8 kHz reported 16 kHz. |
 | Existing AVA adapter → Evon | Normal and streamed arithmetic replies were correct. AVA parsed a requested `hangup_call` from the model. No telephony tool was executed. |
+| Asterisk 20.20.1 synthetic Local calls | Played a synthetic question through the PBX, streamed Evon through the AVA adapter, then played the answer back to the caller. With each speech pair (v2.5 and v3.0), transcribing the caller leg confirmed “A ripe banana is yellow.” Zero channels remained. A research harness handled speech outside AVA. An initial eSpeak question was misrecognized. No handset or production route was used. |
 
 - [ ] Test registration, disabled instances, explicit credential precedence, model/voice validation, chunk boundaries, empty input, timeouts, failures, cancellation and concurrent calls with local fixtures.
 - [ ] Run core and Admin suites, frontend lint/type-check/tests/build, provider catalog checks and CI for each exact head.
