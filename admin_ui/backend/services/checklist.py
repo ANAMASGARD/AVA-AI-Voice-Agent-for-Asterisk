@@ -18,6 +18,7 @@ from src.core.call_history import ordinary_call_predicate
 _now = time.time
 _PROVIDERS = {"openai":"OPENAI_API_KEY","deepgram":"DEEPGRAM_API_KEY","groq":"GROQ_API_KEY",
               "google":"GOOGLE_API_KEY","elevenlabs":"ELEVENLABS_API_KEY","grok":"XAI_API_KEY",
+              "gnani_timbre":"GNANI_API_KEY",
               "telnyx":"TELNYX_API_KEY","minimax":"MINIMAX_API_KEY","fish":"FISH_AUDIO_API_KEY",
               "openrouter":"OPENROUTER_API_KEY","deepseek":"DEEPSEEK_API_KEY","azure":"AZURE_SPEECH_KEY"}
 _ITEMS = (

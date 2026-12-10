@@ -13,6 +13,10 @@ async def test_both_checks_use_the_instance_credential(monkeypatch, tmp_path):
     monkeypatch.setattr(api.settings, "CONFIG_PATH", str(tmp_path / "settings.yaml"))
     (tmp_path / "settings.yaml").write_text("providers: {}")
     (tmp_path / ".env").write_text("REGIONAL_API_KEY=fixture\nGNANI_API_KEY=other")
+    receipts = []
+    async def note(provider, key, status):
+        receipts.append((provider, key, status))
+    monkeypatch.setattr(validation, "note_http_verification", note)
     seen = []
     async def synthesize(config, text, encoding, rate):
         assert (text, encoding, rate) == ("Hello.", "mulaw", 8000)
@@ -23,6 +27,7 @@ async def test_both_checks_use_the_instance_credential(monkeypatch, tmp_path):
     saved = await api._verify_provider_credentials(name, settings, "gnani_timbre")
     assert form["success"] and saved["status"] == "success"
     assert saved["validation_level"] == form["validation_level"] == "inference"
+    assert receipts == [("gnani_timbre", "fixture", 200)] * 2
     assert seen == ["fixture", "fixture"]
 
 
