@@ -21,8 +21,8 @@ Deliver three independently testable PRs from upstream main. Operators can adopt
 | Branch | Proposed PR title | Scope |
 | --- | --- | --- |
 | `feat/gnani-evon-chat` | [Fix Gnani Evon verification for OpenAI-compatible chat (draft PR #1000)](https://github.com/hkjarral/AVA-AI-Voice-Agent-for-Asterisk/pull/1000) | Reuse the existing OpenAI-Compatible subtype and tool permissions. Send a bounded chat request only for an operator-initiated connection test. |
-| `feat/gnani-prisma-stt` | Add Gnani Prisma streaming transcription | Use the [Prisma WebSocket](https://docs.gnani.ai/api/STT/stt-websocket.md) for live audio. Reframe AVA's mono PCM16LE at 16 kHz into 1,024-byte messages. Check the rate echoed on connection. Surface final text once, release resources on hangup and handle service limits explicitly. Use [REST](https://docs.gnani.ai/api/STT/speech-to-text.md) for buffered turns up to 30 seconds. |
-| `feat/gnani-timbre-tts` | Add Gnani Timbre streaming speech synthesis | Use [Timbre SSE](https://docs.gnani.ai/api/TTS/tts-sse.md) to yield audio as it arrives, for greetings and replies. Request the [encoding](https://docs.gnani.ai/api/TTS/audio-formats.md) required for the call. Distinguish completion, provider errors and premature disconnects. Cancel playback and close the response on interruption. |
+| `feat/gnani-prisma-stt` | [Add Gnani Prisma streaming transcription (fork draft #1)](https://github.com/ANAMASGARD/AVA-AI-Voice-Agent-for-Asterisk/pull/1) | Use the [Prisma WebSocket](https://docs.gnani.ai/api/STT/stt-websocket.md) for live audio. Reframe AVA's mono PCM16LE at 16 kHz into 1,024-byte messages. Check the rate echoed on connection. Surface final text once, release resources on hangup and handle service limits explicitly. Use [REST](https://docs.gnani.ai/api/STT/speech-to-text.md) for buffered turns up to 30 seconds. |
+| `feat/gnani-timbre-tts` | [Add Gnani Timbre streaming speech synthesis (fork draft #2)](https://github.com/ANAMASGARD/AVA-AI-Voice-Agent-for-Asterisk/pull/2) | Use [Timbre SSE](https://docs.gnani.ai/api/TTS/tts-sse.md) to yield audio as it arrives, for greetings and replies. Request the [encoding](https://docs.gnani.ai/api/TTS/audio-formats.md) required for the call. Distinguish completion, provider errors and premature disconnects. Cancel playback and close the response on interruption. |
 
 No additional service is required on the operator's machine. The official Gnani MCP server is a research and smoke-test tool. The call path can reuse AVA's async HTTP and WebSocket dependencies. Batch file jobs, voice cloning, a full-agent provider and a new setup-wizard profile are outside this proposal.
 
@@ -49,7 +49,7 @@ Populate selectors from the existing provider catalog. Use the existing form hel
 
 ## Testing
 
-Vendor protocol checks on December 10 used synthetic English speech and a Gnani account. They establish feasibility before AVA speech integration.
+Vendor protocol checks on December 10 used synthetic English speech and a Gnani account. The first five checks below established feasibility. The last two used the three draft branches together.
 
 | Path exercised | Observed result |
 | --- | --- |
@@ -58,10 +58,12 @@ Vendor protocol checks on December 10 used synthetic English speech and a Gnani 
 | Timbre SSE → Prisma WebSocket | At v3.0, a 16 kHz PCM stream transcribed correctly. At v2.5, 8 kHz µ-law output decoded and resampled to AVA's 16 kHz input also transcribed correctly. One v2.5 handshake requesting 8 kHz reported 16 kHz. |
 | Existing AVA adapter → Evon | Normal and streamed arithmetic replies were correct. AVA parsed a requested `hangup_call` from the model. No telephony tool was executed. |
 | Asterisk 20.20.1 synthetic Local calls | Played a synthetic question through the PBX, streamed Evon through the AVA adapter, then played the answer back to the caller. With each speech pair (v2.5 and v3.0), transcribing the caller leg confirmed “A ripe banana is yellow.” Zero channels remained. A research harness handled speech outside AVA. An initial eSpeak question was misrecognized. No handset or production route was used. |
+| Chromium and the AVA Admin API | Created four modular speech instances. Saved and reopened both versions of each, verified the two voices and Evon inference, and saved and reopened two complete pipelines. Both Prisma connection tests authenticated without sending audio. |
+| Packaged AVA engine and Asterisk 20.20.1 | Two isolated IAX2 calls entered the registered Stasis app and exchanged audio through AudioSocket. Each call history contained the recognized question and the answer. Transcribing each caller-leg recording independently confirmed “A ripe banana is yellow.” Both calls ended with zero active channels. |
 
 - [ ] Test registration, disabled instances, explicit credential precedence, model/voice validation, chunk boundaries, empty input, timeouts, failures, cancellation and concurrent calls with local fixtures.
 - [ ] Run core and Admin suites, frontend lint/type-check/tests/build, provider catalog checks and CI for each exact head.
-- [ ] In the browser, add each subtype, verify credentials and model, save/reopen, assign it to a pipeline, and inspect the next call's effective configuration. Changing models must handle incompatible voices.
+- [x] In Chromium, add each speech subtype, verify settings and credentials, reopen both pipelines, and confirm their use in the two call histories. The form tests also cover model-dependent voice selection.
 - [ ] On an isolated Asterisk extension, hear a greeting, ask a question, interrupt the reply and request hangup. Verify the final word, single tool execution, call cleanup and health. Repeat for narrowband and wideband profiles and at least one mixed-provider pipeline. Report revision and sanitized call evidence.
 
 ## Acceptance criteria
