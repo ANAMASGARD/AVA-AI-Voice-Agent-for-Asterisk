@@ -13,11 +13,14 @@ describe('ModularSubtypeForm', () => {
     it('offers the two Gnani Prisma models', () => {
         const subtype = MODULAR_SUBTYPES.stt.find(item => item.id === 'gnani_prisma')!;
         const change = vi.fn();
-        render(<ModularSubtypeForm subtype={subtype} config={{}} onChange={change} />);
+        const { rerender } = render(<ModularSubtypeForm subtype={subtype} config={{language: 'indic-auto'}} onChange={change} />);
         const model = screen.getByLabelText('Model') as HTMLSelectElement;
         expect([...model.options].map(item => item.value).filter(Boolean)).toEqual(['prisma-v3.0', 'prisma-v2.5']);
         fireEvent.change(model, { target: { value: 'prisma-v2.5' } });
-        expect(change).toHaveBeenCalledWith('stt_model', 'prisma-v2.5');
+        expect(change).toHaveBeenCalledWith('stt_model', 'prisma-v2.5', {language: 'en-IN'});
+        expect(screen.getByRole('option', { name: 'indic-auto' })).toBeInTheDocument();
+        rerender(<ModularSubtypeForm subtype={subtype} config={{stt_model: 'prisma-v2.5', language: 'en-IN'}} onChange={change} />);
+        expect(screen.queryByRole('option', { name: 'indic-auto' })).not.toBeInTheDocument();
     });
 
     it('renders Fish Audio models as a closed dropdown', () => {

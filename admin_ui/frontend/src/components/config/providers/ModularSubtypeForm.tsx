@@ -56,6 +56,10 @@ const ModularSubtypeForm: React.FC<ModularSubtypeFormProps> = ({ subtype, config
   const model = config.llm_model ?? subtype.fields.find(field => field.key === 'llm_model')?.default;
   const automaticTemperature = subtype.id === 'google' && googleLLMManagesTemperature(String(model ?? ''));
   const handleFieldChange = (field: SubtypeField, value: any) => {
+    if (subtype.id === 'gnani_prisma' && field.key === 'stt_model' && value === 'prisma-v2.5' && config.language === 'indic-auto') {
+      onChange(field.key, value, { language: 'en-IN' });
+      return;
+    }
     if (field.key === 'tts_version' && subtype.id === 'deepgram' && value === 'v1' && config.tts_expressivity != null) {
       onChange(field.key, value, { tts_expressivity: null });
       return;
@@ -92,7 +96,8 @@ const ModularSubtypeForm: React.FC<ModularSubtypeFormProps> = ({ subtype, config
 
     if (field.type === 'select') {
       const value = String(currentValue);
-      const choices = suggestions ?? [];
+      const prismaAuto = subtype.id === 'gnani_prisma' && field.key === 'language' && (config.stt_model ?? subtype.fields.find(item => item.key === 'stt_model')?.default) === 'prisma-v3.0';
+      const choices = prismaAuto ? [...(suggestions ?? []), 'indic-auto'] : suggestions ?? [];
       const isLegacyValue = value !== '' && !choices.includes(value);
       const options = [
         ...(isLegacyValue
