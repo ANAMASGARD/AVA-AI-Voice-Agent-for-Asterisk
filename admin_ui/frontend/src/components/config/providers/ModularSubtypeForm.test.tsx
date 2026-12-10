@@ -38,6 +38,16 @@ describe('ModularSubtypeForm', () => {
         expect(onChange).toHaveBeenCalledWith('model', 's2-pro');
     });
 
+    it('offers the two Gnani Timbre models', () => {
+        const subtype = MODULAR_SUBTYPES.tts.find(item => item.id === 'gnani_timbre')!;
+        const change = vi.fn();
+        render(<ModularSubtypeForm subtype={subtype} config={{}} onChange={change} />);
+        const model = screen.getByLabelText('Model') as HTMLSelectElement;
+        expect([...model.options].map(item => item.value).filter(Boolean)).toEqual(['timbre-v3.0', 'timbre-v2.5']);
+        fireEvent.change(model, { target: { value: 'timbre-v2.5' } });
+        expect(change).toHaveBeenCalledWith('tts_model', 'timbre-v2.5', { voice: 'Kaveri' });
+    });
+
     it('preserves an existing unsupported model until the operator chooses a replacement', () => {
         render(
             <ModularSubtypeForm

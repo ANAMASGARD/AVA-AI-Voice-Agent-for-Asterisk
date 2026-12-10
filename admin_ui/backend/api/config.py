@@ -792,6 +792,8 @@ def _modular_validation_key(provider_name: str, provider_config: Dict[str, Any],
         return inline
     prefix = re.sub(r"_(stt|llm|tts)$", "", provider_name, flags=re.IGNORECASE).upper()
     kind = str(provider_config.get("type") or "").strip().lower()
+    if kind == "gnani_timbre":
+        return str(env_lookup("GNANI_API_KEY") or "").strip()
     names = [f"{prefix}_API_KEY"]
     canonical = {"groq": "GROQ_API_KEY", "telnyx": "TELNYX_API_KEY", "telenyx": "TELNYX_API_KEY", "minimax": "MINIMAX_API_KEY"}.get(kind)
     if canonical:
@@ -2439,6 +2441,9 @@ async def test_provider_connection(request: ProviderTestRequest):
                 provider_config['chat_base_url'] = 'https://api.groq.com/openai/v1'
         # Explicit modular types take precedence over names and full-agent
         # leftover fields. Test the submitted form, not the persisted provider.
+        if provider_type == "gnani_timbre":
+            from services.gnani_timbre_validation import verify_timbre
+            return await verify_timbre(provider_config, _modular_validation_key(provider_name, provider_config))
         if provider_type in MODULAR_HTTP_KINDS:
             # Let the scoped resolver interpret the original whole-key reference.
             # The legacy form substituter treats ':-'/':=' defaults differently.
@@ -3646,6 +3651,7 @@ def _provider_legacy_api_key_env_names(provider_key: str, kind: str) -> tuple[st
         speech_env = {
             "openai": "OPENAI_API_KEY", "google": "GOOGLE_API_KEY",
             "deepgram": "DEEPGRAM_API_KEY", "groq": "GROQ_API_KEY",
+            "gnani_timbre": "GNANI_API_KEY",
             "azure": "AZURE_SPEECH_KEY", "cambai": "CAMB_API_KEY",
             "elevenlabs": "ELEVENLABS_API_KEY", "fishaudio": "FISH_AUDIO_API_KEY",
         }.get(kind)
@@ -4131,6 +4137,8 @@ def _build_tts_provider_options() -> list[Dict[str, Any]]:
         if not isinstance(cfg, dict):
             continue
         key = str(name)
+        if _is_tts_component_key(key) and cfg.get("type") == "gnani_timbre":
+            entries[key] = (cfg, bool(_modular_validation_key(key, cfg)), True)
         if key in {"fishaudio", "fishaudio_tts"} or (
             _is_tts_component_key(key) and str(cfg.get("type") or "").strip().lower() == "fishaudio"
         ):
@@ -4358,6 +4366,12 @@ async def _verify_provider_credentials(provider_key: str, provider_cfg: Dict[str
     from services.checklist import note_http_verification
 
     helpers = _provider_instances_module()
+    if kind == "gnani_timbre":
+        from services.gnani_timbre_validation import verify_timbre
+        result = await verify_timbre(provider_cfg, _modular_validation_key(provider_key, provider_cfg))
+        if not result["success"]:
+            raise HTTPException(status_code=400, detail=result["message"])
+        return {"status": "success", "message": result["message"], "validation_level": result["validation_level"]}
     if kind in {"openai", "telnyx", "telenyx", "minimax"}:
         effective_config = {**provider_cfg, "type": kind}
         api_key = _modular_validation_key(provider_key, effective_config)

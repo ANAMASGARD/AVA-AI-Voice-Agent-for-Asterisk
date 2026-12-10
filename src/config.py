@@ -24,6 +24,7 @@ from urllib.parse import urlparse
 
 from src.utils.diagnostic_paths import DEFAULT_DIAGNOSTIC_TAP_DIR
 from src.media_transport_capabilities import supports_media_websocket, resolve_media_websocket_control
+from src.gnani_timbre import TimbreConfig
 from src.fish_audio_url import validate_fish_audio_base_url, validate_fish_audio_ws_url
 from src.utils.provider_catalog import provider_default, provider_voice_ids
 
@@ -1878,6 +1879,7 @@ def validate_provider_settings(providers: Any, provider_names=None) -> None:
     }
     role_classes = {
         ("groq", "stt"): GroqSTTProviderConfig, ("groq", "tts"): GroqTTSProviderConfig,
+        ("gnani_timbre", "tts"): TimbreConfig,
         ("azure", "stt"): AzureSTTProviderConfig, ("azure", "tts"): AzureTTSProviderConfig,
     }
     for name, raw in providers.items():
