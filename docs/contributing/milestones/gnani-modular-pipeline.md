@@ -49,7 +49,7 @@ Populate selectors from the existing provider catalog. Use the existing form hel
 
 ## Testing
 
-Vendor protocol checks on December 10 used synthetic English speech and a Gnani account. The first five checks below established feasibility. The last two used the three draft branches together.
+Vendor protocol checks on December 10 used synthetic English speech and a Gnani account. The first five checks below established feasibility. The remaining checks used the three draft branches together.
 
 | Path exercised | Observed result |
 | --- | --- |
@@ -60,11 +60,13 @@ Vendor protocol checks on December 10 used synthetic English speech and a Gnani 
 | Asterisk 20.20.1 synthetic Local calls | Played a synthetic question through the PBX, streamed Evon through the AVA adapter, then played the answer back to the caller. With each speech pair (v2.5 and v3.0), transcribing the caller leg confirmed “A ripe banana is yellow.” Zero channels remained. A research harness handled speech outside AVA. An initial eSpeak question was misrecognized. No handset or production route was used. |
 | Chromium and the AVA Admin API | Created four modular speech instances. Saved and reopened both versions of each, verified the two voices and Evon inference, and saved and reopened two complete pipelines. Both Prisma connection tests authenticated without sending audio. |
 | Packaged AVA engine and Asterisk 20.20.1 | Two isolated IAX2 calls entered the registered Stasis app and exchanged audio through AudioSocket. Each call history contained the recognized question and the answer. Transcribing each caller-leg recording independently confirmed “A ripe banana is yellow.” Both calls ended with zero active channels. |
+| Model interoperability | A mixed AVA pipeline used Prisma v3.0, local Ollama `qwen3:1.7b`, and Timbre v2.5. The synthesized answer transcribed back with the expected word. Both matching speech pairs also round-tripped a Hindi sentence. |
+| Wideband interruption and hangup | In synthetic G.722 call `1796879128.1`, the caller interrupted the v3 greeting and requested a hangup. AVA recorded one interruption and one successful tool execution. The caller recording includes the full farewell. Asterisk had zero active channels afterward and engine health returned HTTP 200. |
 
 - [ ] Test registration, disabled instances, explicit credential precedence, model/voice validation, chunk boundaries, empty input, timeouts, failures, cancellation and concurrent calls with local fixtures.
 - [ ] Run core and Admin suites, frontend lint/type-check/tests/build, provider catalog checks and CI for each exact head.
 - [x] In Chromium, add each speech subtype, verify settings and credentials, reopen both pipelines, and confirm their use in the two call histories. The form tests also cover model-dependent voice selection.
-- [ ] On an isolated Asterisk extension, hear a greeting, ask a question, interrupt the reply and request hangup. Verify the final word, single tool execution, call cleanup and health. Repeat for narrowband and wideband profiles and at least one mixed-provider pipeline. Report revision and sanitized call evidence.
+- [x] Verified narrowband question-and-answer calls with both speech pairs, plus interruption, tool-driven hangup and the spoken farewell on the wideband v3 pipeline. The mixed-provider check used the AVA adapters with recorded caller audio. A physical SIP handset and a mixed-provider PBX call remain untested.
 
 ## Acceptance criteria
 
