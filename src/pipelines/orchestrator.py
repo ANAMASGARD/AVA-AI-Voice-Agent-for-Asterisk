@@ -36,6 +36,8 @@ from ..config import (
 from ..logging_config import get_logger
 from ..config.provider_instances import resolve_secret_value
 from .base import Component, STTComponent, LLMComponent, LLMResponse, TTSComponent
+from src.config.gnani_prisma import PrismaConfig
+from .gnani_prisma import PrismaSTTAdapter
 from .deepgram import DeepgramSTTAdapter, DeepgramTTSAdapter
 from .deepgram_flux import DeepgramFluxSTTAdapter
 from .elevenlabs import ElevenLabsTTSAdapter
@@ -1079,6 +1081,9 @@ class PipelineOrchestrator:
         specs = {
             "openai": (OpenAIProviderConfig, "OPENAI_API_KEY", {
                 "stt": self._make_openai_stt_factory, "tts": self._make_openai_tts_factory,
+            }),
+            "gnani_prisma": (PrismaConfig, "GNANI_API_KEY", {
+                "stt": self._make_gnani_prisma_factory,
             }),
             "google": (GoogleProviderConfig, "GOOGLE_API_KEY", {
                 "stt": self._make_google_stt_factory, "tts": self._make_google_tts_factory,
@@ -2126,6 +2131,12 @@ class PipelineOrchestrator:
             return None
 
         return config
+
+    def _make_gnani_prisma_factory(self, config: PrismaConfig) -> ComponentFactory:
+        def factory(component_key: str, options: Dict[str, Any]) -> Component:
+            return PrismaSTTAdapter(component_key, config, options)
+
+        return factory
 
     def _make_groq_stt_factory(self, provider_config: GroqSTTProviderConfig) -> ComponentFactory:
         config_payload = provider_config.model_dump()

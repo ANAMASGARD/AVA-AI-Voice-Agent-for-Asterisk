@@ -22,6 +22,7 @@ import re
 import structlog
 from urllib.parse import urlparse
 
+from src.config.gnani_prisma import PrismaConfig
 from src.utils.diagnostic_paths import DEFAULT_DIAGNOSTIC_TAP_DIR
 from src.media_transport_capabilities import supports_media_websocket, resolve_media_websocket_control
 from src.fish_audio_url import validate_fish_audio_base_url, validate_fish_audio_ws_url
@@ -1877,6 +1878,7 @@ def validate_provider_settings(providers: Any, provider_names=None) -> None:
         "openai_realtime": OpenAIRealtimeProviderConfig, "google_live": GoogleProviderConfig,
     }
     role_classes = {
+        ("gnani_prisma", "stt"): PrismaConfig,
         ("groq", "stt"): GroqSTTProviderConfig, ("groq", "tts"): GroqTTSProviderConfig,
         ("azure", "stt"): AzureSTTProviderConfig, ("azure", "tts"): AzureTTSProviderConfig,
     }
@@ -2188,9 +2190,9 @@ def validate_production_config(config: AppConfig) -> tuple[list[str], list[str]]
                 )
         
         # Provider API keys validation (non-blocking for local-only setups)
-        has_openai = bool(os.getenv('OPENAI_API_KEY'))
-        has_deepgram = bool(os.getenv('DEEPGRAM_API_KEY'))
-        has_google = bool(os.getenv('GOOGLE_API_KEY'))
+        has_provider_key = any(os.getenv(name) for name in (
+            'OPENAI_API_KEY', 'DEEPGRAM_API_KEY', 'GOOGLE_API_KEY', 'GNANI_API_KEY',
+        ))
         providers_in_use = set()
         try:
             for entry in (getattr(config, 'pipelines', {}) or {}).values():
@@ -2207,7 +2209,7 @@ def validate_production_config(config: AppConfig) -> tuple[list[str], list[str]]
         except Exception:
             pass
 
-        if providers_in_use and not (has_openai or has_deepgram or has_google):
+        if providers_in_use and not has_provider_key:
             warnings.append(
                 "No provider API keys configured; pipelines referencing non-local providers will fall back to placeholders or fail."
             )
@@ -2366,7 +2368,7 @@ def validate_production_config(config: AppConfig) -> tuple[list[str], list[str]]
 
             # default_provider-specific key hints (warnings only)
             default_provider = getattr(config, "default_provider", None)
-            if default_provider == "google_live" and not has_google:
+            if default_provider == "google_live" and not os.getenv("GOOGLE_API_KEY"):
                 warnings.append(
                     "default_provider='google_live' but GOOGLE_API_KEY is not set; "
                     "Google Live provider will fail to connect"
