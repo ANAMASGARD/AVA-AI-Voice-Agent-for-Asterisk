@@ -332,7 +332,7 @@ const TTS_SUBTYPES: ProviderSubtype[] = [
     fields: [
       { key: 'tts_model', label: 'Model', type: 'select', default: providerDefault('gnani_timbre', 'tts_model'), suggestions: modelIds('gnani_timbre', 'tts') },
       { key: 'voice', label: 'Voice', type: 'select', default: providerDefault('gnani_timbre', 'voice') },
-      { key: 'language', label: 'Language', type: 'combobox', default: 'en-IN', suggestions: providerModels('gnani_timbre', 'tts')[0].languages },
+      { key: 'language', label: 'Language', type: 'combobox', default: 'en-IN', suggestions: [...(providerModels('gnani_timbre', 'tts')[0].languages ?? []), 'auto'] },
     ],
   },
   {

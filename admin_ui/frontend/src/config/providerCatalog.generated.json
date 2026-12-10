@@ -3092,8 +3092,7 @@
               "mr-IN",
               "pa-IN",
               "bn-IN",
-              "gu-IN",
-              "auto"
+              "gu-IN"
             ]
           },
           {
@@ -3109,8 +3108,7 @@
               "mr-IN",
               "pa-IN",
               "bn-IN",
-              "gu-IN",
-              "auto"
+              "gu-IN"
             ]
           }
         ]
@@ -3195,6 +3193,314 @@
           "Yukti",
           "Zahira",
           "Zayan"
+        ]
+      },
+      "voices": {
+        "tts": [
+          {
+            "id": "Ambuja",
+            "label": "Ambuja"
+          },
+          {
+            "id": "Anitasingh",
+            "label": "Anitasingh"
+          },
+          {
+            "id": "Arko",
+            "label": "Arko"
+          },
+          {
+            "id": "Asmita",
+            "label": "Asmita"
+          },
+          {
+            "id": "Avinash",
+            "label": "Avinash"
+          },
+          {
+            "id": "Bhavna",
+            "label": "Bhavna"
+          },
+          {
+            "id": "Brinda",
+            "label": "Brinda"
+          },
+          {
+            "id": "Chetana",
+            "label": "Chetana"
+          },
+          {
+            "id": "Chitra",
+            "label": "Chitra"
+          },
+          {
+            "id": "Deepak",
+            "label": "Deepak"
+          },
+          {
+            "id": "Devansh",
+            "label": "Devansh"
+          },
+          {
+            "id": "Devika",
+            "label": "Devika"
+          },
+          {
+            "id": "Dhruva",
+            "label": "Dhruva"
+          },
+          {
+            "id": "Falak",
+            "label": "Falak"
+          },
+          {
+            "id": "Girish",
+            "label": "Girish"
+          },
+          {
+            "id": "Harshad",
+            "label": "Harshad"
+          },
+          {
+            "id": "Hemraj",
+            "label": "Hemraj"
+          },
+          {
+            "id": "Ishaan",
+            "label": "Ishaan"
+          },
+          {
+            "id": "Jalaj",
+            "label": "Jalaj"
+          },
+          {
+            "id": "Jwala",
+            "label": "Jwala"
+          },
+          {
+            "id": "Kalpana",
+            "label": "Kalpana"
+          },
+          {
+            "id": "Kaveri",
+            "label": "Kaveri"
+          },
+          {
+            "id": "Kavin",
+            "label": "Kavin"
+          },
+          {
+            "id": "Kirra",
+            "label": "Kirra"
+          },
+          {
+            "id": "Lakshmi",
+            "label": "Lakshmi"
+          },
+          {
+            "id": "Lakshmidevi",
+            "label": "Lakshmidevi"
+          },
+          {
+            "id": "Lavanya",
+            "label": "Lavanya"
+          },
+          {
+            "id": "Lehara",
+            "label": "Lehara"
+          },
+          {
+            "id": "Mahendra",
+            "label": "Mahendra"
+          },
+          {
+            "id": "Manjunath",
+            "label": "Manjunath"
+          },
+          {
+            "id": "Mehuli",
+            "label": "Mehuli"
+          },
+          {
+            "id": "Nalini",
+            "label": "Nalini"
+          },
+          {
+            "id": "Neelam",
+            "label": "Neelam"
+          },
+          {
+            "id": "Nitin",
+            "label": "Nitin"
+          },
+          {
+            "id": "Noopur",
+            "label": "Noopur"
+          },
+          {
+            "id": "Omkar",
+            "label": "Omkar"
+          },
+          {
+            "id": "Poorvi",
+            "label": "Poorvi"
+          },
+          {
+            "id": "Prakash",
+            "label": "Prakash"
+          },
+          {
+            "id": "Pranav",
+            "label": "Pranav"
+          },
+          {
+            "id": "Priyasharm",
+            "label": "Priyasharm"
+          },
+          {
+            "id": "Rahulmehta",
+            "label": "Rahulmehta"
+          },
+          {
+            "id": "Rajeev",
+            "label": "Rajeev"
+          },
+          {
+            "id": "Rajni",
+            "label": "Rajni"
+          },
+          {
+            "id": "Rakesh",
+            "label": "Rakesh"
+          },
+          {
+            "id": "Rekha",
+            "label": "Rekha"
+          },
+          {
+            "id": "Reshma",
+            "label": "Reshma"
+          },
+          {
+            "id": "Riyaa",
+            "label": "Riyaa"
+          },
+          {
+            "id": "Riyaan",
+            "label": "Riyaan"
+          },
+          {
+            "id": "Roopesh",
+            "label": "Roopesh"
+          },
+          {
+            "id": "Saanvi",
+            "label": "Saanvi"
+          },
+          {
+            "id": "Santosh",
+            "label": "Santosh"
+          },
+          {
+            "id": "Shivani",
+            "label": "Shivani"
+          },
+          {
+            "id": "Shlok",
+            "label": "Shlok"
+          },
+          {
+            "id": "Shruthi",
+            "label": "Shruthi"
+          },
+          {
+            "id": "Shubham",
+            "label": "Shubham"
+          },
+          {
+            "id": "Sneha",
+            "label": "Sneha"
+          },
+          {
+            "id": "Sohini",
+            "label": "Sohini"
+          },
+          {
+            "id": "Suhana",
+            "label": "Suhana"
+          },
+          {
+            "id": "Sunaina",
+            "label": "Sunaina"
+          },
+          {
+            "id": "Swathi",
+            "label": "Swathi"
+          },
+          {
+            "id": "Tarika",
+            "label": "Tarika"
+          },
+          {
+            "id": "Trisha",
+            "label": "Trisha"
+          },
+          {
+            "id": "Trupti",
+            "label": "Trupti"
+          },
+          {
+            "id": "Urmila",
+            "label": "Urmila"
+          },
+          {
+            "id": "Varuni",
+            "label": "Varuni"
+          },
+          {
+            "id": "Vasudha",
+            "label": "Vasudha"
+          },
+          {
+            "id": "Vedika",
+            "label": "Vedika"
+          },
+          {
+            "id": "Veera",
+            "label": "Veera"
+          },
+          {
+            "id": "Vikramdasu",
+            "label": "Vikramdasu"
+          },
+          {
+            "id": "Vikrant",
+            "label": "Vikrant"
+          },
+          {
+            "id": "Vinod",
+            "label": "Vinod"
+          },
+          {
+            "id": "Yashraj",
+            "label": "Yashraj"
+          },
+          {
+            "id": "Yashvi",
+            "label": "Yashvi"
+          },
+          {
+            "id": "Yukti",
+            "label": "Yukti"
+          },
+          {
+            "id": "Zahira",
+            "label": "Zahira"
+          },
+          {
+            "id": "Zayan",
+            "label": "Zayan"
+          }
         ]
       }
     },
