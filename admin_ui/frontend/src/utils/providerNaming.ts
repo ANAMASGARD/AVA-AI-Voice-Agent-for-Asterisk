@@ -152,6 +152,7 @@ export const REGISTERED_PROVIDER_TYPES = [
     // Modular provider types (single capability)
     'local',
     'openai',
+    'gnani_prisma',
     'groq',
     'google',
     'elevenlabs',

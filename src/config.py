@@ -22,6 +22,7 @@ import re
 import structlog
 from urllib.parse import urlparse
 
+from src.gnani_prisma import PrismaConfig
 from src.utils.diagnostic_paths import DEFAULT_DIAGNOSTIC_TAP_DIR
 from src.media_transport_capabilities import supports_media_websocket, resolve_media_websocket_control
 from src.fish_audio_url import validate_fish_audio_base_url, validate_fish_audio_ws_url
@@ -1877,6 +1878,7 @@ def validate_provider_settings(providers: Any, provider_names=None) -> None:
         "openai_realtime": OpenAIRealtimeProviderConfig, "google_live": GoogleProviderConfig,
     }
     role_classes = {
+        ("gnani_prisma", "stt"): PrismaConfig,
         ("groq", "stt"): GroqSTTProviderConfig, ("groq", "tts"): GroqTTSProviderConfig,
         ("azure", "stt"): AzureSTTProviderConfig, ("azure", "tts"): AzureTTSProviderConfig,
     }

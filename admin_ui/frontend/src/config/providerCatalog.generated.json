@@ -2958,6 +2958,51 @@
         ]
       }
     },
+    "gnani_prisma": {
+      "sources": [
+        "https://docs.gnani.ai/api/STT/stt-websocket.md"
+      ],
+      "defaults": {
+        "stt_model": "prisma-v3.0"
+      },
+      "models": {
+        "stt": [
+          {
+            "id": "prisma-v3.0",
+            "label": "Prisma v3.0",
+            "languages": [
+              "en-IN",
+              "hi-IN",
+              "ta-IN",
+              "te-IN",
+              "kn-IN",
+              "ml-IN",
+              "mr-IN",
+              "pa-IN",
+              "bn-IN",
+              "gu-IN",
+              "indic-auto"
+            ]
+          },
+          {
+            "id": "prisma-v2.5",
+            "label": "Prisma v2.5",
+            "languages": [
+              "en-IN",
+              "hi-IN",
+              "ta-IN",
+              "te-IN",
+              "kn-IN",
+              "ml-IN",
+              "mr-IN",
+              "pa-IN",
+              "bn-IN",
+              "gu-IN"
+            ]
+          }
+        ]
+      }
+    },
     "google": {
       "sources": [
         "https://aistudio.google.com/docs/deprecations",

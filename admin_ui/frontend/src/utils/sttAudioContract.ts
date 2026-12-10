@@ -1,6 +1,6 @@
 export type SttStreamingMode = 'buffered' | 'optional' | 'required';
 type SttOptions = Record<string, unknown>;
-type ProviderConfigMap = Record<string, { variant?: unknown } | undefined>;
+type ProviderConfigMap = Record<string, { variant?: unknown; type?: unknown } | undefined>;
 type NormalizeSttOptionsConfig = {
     preserveStreamingChoice?: boolean;
 };
@@ -15,6 +15,7 @@ export function getSttStreamingMode(
     const key = String(sttKey || '')
         .trim()
         .toLowerCase();
+    if (providers[key]?.type === 'gnani_prisma' || key === 'gnani_prisma_stt') return 'optional';
     if (key === 'deepgram_flux_stt') return 'required';
     if (key === 'local_stt' || key === 'deepgram_stt' || key === 'azure_stt_realtime') {
         return 'optional';

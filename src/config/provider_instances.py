@@ -61,6 +61,7 @@ API_KEY_COMPATIBLE_KINDS = frozenset(
         "minimax",
         "fishaudio",
         "groq",
+        "gnani_prisma",
         "azure",
         "cambai",
         "elevenlabs",
@@ -71,7 +72,7 @@ MODULAR_LLM_KINDS = frozenset(
     {"openai", "google", "ollama", "local", "telnyx", "telenyx", "minimax"}
 )
 
-MODULAR_STT_KINDS = frozenset({"openai", "google", "deepgram", "groq", "azure"})
+MODULAR_STT_KINDS = frozenset({"gnani_prisma", "openai", "google", "deepgram", "groq", "azure"})
 MODULAR_TTS_KINDS = frozenset(
     {"openai", "google", "deepgram", "groq", "azure", "elevenlabs", "cambai", "fishaudio"}
 )
