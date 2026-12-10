@@ -796,6 +796,8 @@ def _modular_validation_key(provider_name: str, provider_config: Dict[str, Any],
     canonical = {"groq": "GROQ_API_KEY", "telnyx": "TELNYX_API_KEY", "telenyx": "TELNYX_API_KEY", "minimax": "MINIMAX_API_KEY"}.get(kind)
     if canonical:
         names.append(canonical)
+    if kind == "gnani_timbre":
+        return str(env_lookup("GNANI_API_KEY") or "").strip()
     for name in names:
         value = str(env_lookup(name) or "").strip()
         if value:
@@ -2451,6 +2453,9 @@ async def test_provider_connection(request: ProviderTestRequest):
                 provider_name, provider_config, api_key,
                 exercise_chat=provider_type in ('telnyx', 'telenyx'),
             )
+        if provider_type == "gnani_timbre":
+            from services.gnani_timbre_validation import verify_timbre
+            return await verify_timbre(provider_config, _modular_validation_key(provider_name, provider_config))
         # Saved provider instances may keep credentials in owner-only files.
         # Resolve the key in memory for this verification request without ever
         # returning it to the browser or writing it back into YAML.
@@ -3646,6 +3651,7 @@ def _provider_legacy_api_key_env_names(provider_key: str, kind: str) -> tuple[st
         speech_env = {
             "openai": "OPENAI_API_KEY", "google": "GOOGLE_API_KEY",
             "deepgram": "DEEPGRAM_API_KEY", "groq": "GROQ_API_KEY",
+            "gnani_timbre": "GNANI_API_KEY",
             "azure": "AZURE_SPEECH_KEY", "cambai": "CAMB_API_KEY",
             "elevenlabs": "ELEVENLABS_API_KEY", "fishaudio": "FISH_AUDIO_API_KEY",
         }.get(kind)
@@ -4131,6 +4137,8 @@ def _build_tts_provider_options() -> list[Dict[str, Any]]:
         if not isinstance(cfg, dict):
             continue
         key = str(name)
+        if _is_tts_component_key(key) and cfg.get("type") == "gnani_timbre":
+            entries[key] = (cfg, bool(_modular_validation_key(key, cfg)), True)
         if key in {"fishaudio", "fishaudio_tts"} or (
             _is_tts_component_key(key) and str(cfg.get("type") or "").strip().lower() == "fishaudio"
         ):
@@ -4368,6 +4376,12 @@ async def _verify_provider_credentials(provider_key: str, provider_cfg: Dict[str
             "status": "success", "message": result["message"],
             "endpoint": result["endpoint"], "validation_level": result["validation_level"],
         }
+    if kind == "gnani_timbre":
+        from services.gnani_timbre_validation import verify_timbre
+        result = await verify_timbre(provider_cfg, _modular_validation_key(provider_key, provider_cfg))
+        if not result["success"]:
+            raise HTTPException(status_code=400, detail=result["message"])
+        return {"status": "success", "message": result["message"], "validation_level": result["validation_level"]}
     legacy_env_names = {
         "openai_realtime": ("OPENAI_API_KEY",),
         "openai": (f"{provider_key.rsplit('_llm', 1)[0].upper()}_API_KEY", "OPENAI_API_KEY"),

@@ -62,6 +62,7 @@ API_KEY_COMPATIBLE_KINDS = frozenset(
         "fishaudio",
         "groq",
         "azure",
+        "gnani_timbre",
         "cambai",
         "elevenlabs",
     }
@@ -73,7 +74,7 @@ MODULAR_LLM_KINDS = frozenset(
 
 MODULAR_STT_KINDS = frozenset({"openai", "google", "deepgram", "groq", "azure"})
 MODULAR_TTS_KINDS = frozenset(
-    {"openai", "google", "deepgram", "groq", "azure", "elevenlabs", "cambai", "fishaudio"}
+    {"openai", "google", "deepgram", "groq", "azure", "elevenlabs", "gnani_timbre", "cambai", "fishaudio"}
 )
 
 MODULAR_ROLE_KINDS = {

@@ -7,7 +7,7 @@
  */
 
 import fishAudioModels from './fishAudioModels.json';
-import { modelIds, providerDefault, providerVoices } from './providerCatalog';
+import { modelIds, providerDefault, providerVoices, providerModels } from './providerCatalog';
 
 export const FISH_AUDIO_MODELS = fishAudioModels as string[];
 
@@ -325,6 +325,14 @@ const TTS_SUBTYPES: ProviderSubtype[] = [
       { key: 'language', label: 'Language', type: 'text', required: false, default: 'en-us' },
       { key: 'output_format', label: 'Output Format', type: 'combobox', required: false, default: 'pcm_s16le', suggestions: ['pcm_s16le', 'wav'] },
       OUTPUT_RESAMPLER_FIELD,
+    ],
+  },
+  {
+    id: 'gnani_timbre', label: 'Gnani Timbre', description: 'Streaming speech synthesis for calls', yamlType: 'gnani_timbre',
+    fields: [
+      { key: 'tts_model', label: 'Model', type: 'select', default: providerDefault('gnani_timbre', 'tts_model'), suggestions: modelIds('gnani_timbre', 'tts') },
+      { key: 'voice', label: 'Voice', type: 'select', default: providerDefault('gnani_timbre', 'voice') },
+      { key: 'language', label: 'Language', type: 'combobox', default: 'en-IN', suggestions: [...(providerModels('gnani_timbre', 'tts')[0].languages ?? []), 'auto'] },
     ],
   },
   {

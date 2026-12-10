@@ -38,6 +38,8 @@ from ..config.provider_instances import resolve_secret_value
 from .base import Component, STTComponent, LLMComponent, LLMResponse, TTSComponent
 from .deepgram import DeepgramSTTAdapter, DeepgramTTSAdapter
 from .deepgram_flux import DeepgramFluxSTTAdapter
+from src.config.gnani_timbre import TimbreConfig
+from .gnani_timbre import TimbreTTSAdapter
 from .elevenlabs import ElevenLabsTTSAdapter
 from .google import GoogleLLMAdapter, GoogleSTTAdapter, GoogleTTSAdapter
 from .local import LocalLLMAdapter, LocalSTTAdapter, LocalTTSAdapter
@@ -1095,6 +1097,9 @@ class PipelineOrchestrator:
             "elevenlabs": (ElevenLabsProviderConfig, "ELEVENLABS_API_KEY", {
                 "tts": self._make_elevenlabs_tts_factory,
             }),
+            "gnani_timbre": (TimbreConfig, "GNANI_API_KEY", {
+                "tts": self._make_gnani_timbre_factory,
+            }),
             "cambai": (CambAiProviderConfig, "CAMB_API_KEY", {
                 "tts": self._make_cambai_tts_factory,
             }),
@@ -2137,6 +2142,12 @@ class PipelineOrchestrator:
                 GroqSTTProviderConfig(**config_payload),
                 options,
             )
+
+        return factory
+
+    def _make_gnani_timbre_factory(self, config: TimbreConfig) -> ComponentFactory:
+        def factory(component_key: str, options: Dict[str, Any]) -> Component:
+            return TimbreTTSAdapter(component_key, config, options)
 
         return factory
 

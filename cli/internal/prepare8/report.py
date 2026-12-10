@@ -525,6 +525,7 @@ _CREDENTIAL_ENV = {
     'elevenlabs':'ELEVENLABS_API_KEY', 'elevenlabs_agent':'ELEVENLABS_API_KEY',
     'minimax':'MINIMAX_API_KEY', 'telnyx':'TELNYX_API_KEY',
     'telenyx':'TELNYX_API_KEY', 'fishaudio':'FISH_AUDIO_API_KEY',
+    'gnani_timbre':'GNANI_API_KEY',
     'groq':'GROQ_API_KEY', 'azure':'AZURE_SPEECH_KEY', 'cambai':'CAMB_API_KEY',
 }
 
@@ -988,7 +989,7 @@ _FULL_AGENT_KINDS = frozenset(('local','deepgram','openai_realtime','google_live
 _MODULAR_ROLE_KINDS = {
     'stt':frozenset(('local','openai','google','deepgram','groq','azure')),
     'llm':frozenset(('local','ollama','openai','google','telnyx','telenyx','minimax')),
-    'tts':frozenset(('local','openai','google','deepgram','groq','azure','elevenlabs','cambai','fishaudio')),
+    'tts':frozenset(('gnani_timbre','local','openai','google','deepgram','groq','azure','elevenlabs','cambai','fishaudio')),
 }
 
 

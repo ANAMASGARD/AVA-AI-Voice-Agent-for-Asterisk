@@ -64,7 +64,7 @@ const ModularSubtypeForm: React.FC<ModularSubtypeFormProps> = ({ subtype, config
       onChange(field.key, value, { reasoning_effort: null });
       return;
     }
-    if (field.key === 'tts_model' && ['openai', 'groq'].includes(subtype.id)) {
+    if (field.key === 'tts_model' && ['openai', 'groq', 'gnani_timbre'].includes(subtype.id)) {
       const voices = voiceIdsForModel(subtype.id, String(value));
       const current = String(config.voice ?? subtype.fields.find(item => item.key === 'voice')?.default ?? '');
       if (voices.length && !voices.includes(current)) {
@@ -78,7 +78,7 @@ const ModularSubtypeForm: React.FC<ModularSubtypeFormProps> = ({ subtype, config
     const ttsModel = subtype.id === 'openai' ? effectiveOpenAITtsModel(config)
       : String(config.tts_model ?? subtype.fields.find(item => item.key === 'tts_model')?.default ?? '');
     const currentValue = subtype.id === 'openai' && field.key === 'tts_model' ? ttsModel : config[field.key] ?? field.default ?? '';
-    const voiceSuggestions = field.key === 'voice' && ['openai', 'groq'].includes(subtype.id)
+    const voiceSuggestions = field.key === 'voice' && ['openai', 'groq', 'gnani_timbre'].includes(subtype.id)
       ? voiceIdsForModel(subtype.id, ttsModel) : [];
     const deepgramVoices = subtype.id === 'deepgram' && field.key === 'tts_model'
       ? providerVoices('deepgram', config.tts_version === 'v2' ? 'flux_tts' : 'tts').map(voice => voice.id) : [];

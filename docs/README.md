@@ -74,6 +74,7 @@ Current release: [8.0.0 release notes](releases/v8.0.0.md), [validation matrix](
 - **[Telnyx AI Inference Setup](Provider-Telnyx-Setup.md)** - OpenAI-compatible LLM via Telnyx
 - **[Azure Speech Service Setup](Provider-Azure-Setup.md)** - Azure STT & TTS pipeline adapters
 - **[MiniMax LLM Setup](Provider-MiniMax-Setup.md)** - MiniMax M3 LLM via OpenAI-compatible API
+- **[Gnani Timbre Setup](Provider-Gnani-Timbre-Setup.md)** - modular speech synthesis
 - **[Fish Audio TTS Setup](Provider-FishAudio-Setup.md)** - Streaming PCM modular TTS with managed credentials
 - **[Multi-Instance Full-Agent Providers](Multi-Instance-Full-Agent-Providers.md)** - Run multiple instances of the same provider type with isolated credentials
 

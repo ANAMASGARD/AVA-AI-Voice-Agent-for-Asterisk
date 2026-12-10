@@ -306,6 +306,11 @@ def test_canonical_openai_component_inherits_its_actual_enabled_shared_block():
     assert evaluate(inputs,roster)['state']=='pass'
 
 
+def test_timbre_upgrade_check_uses_gnani_credential():
+    assert report.credential_presence('gnani_timbre', {}, {'GNANI_API_KEY': True}) == 'present'
+    assert report.credential_presence('gnani_timbre', {}, {'GNANI_API_KEY': False}) == 'missing'
+
+
 def test_google_adc_presence_is_unknown_permission_not_a_verified_credential():
     inputs=sources('providers: {fixture: {type: google_live}}')
     inputs['environment']['values']={'GOOGLE_API_KEY':False,'GOOGLE_APPLICATION_CREDENTIALS':True}
