@@ -286,6 +286,11 @@ def test_configuration_child_fd_lifecycle_preserves_serving_process_sqlite_lock(
     finally:contender.close();serving.rollback();serving.close()
 
 
+def test_prisma_upgrade_check_uses_gnani_credential():
+    assert report.credential_presence('gnani_prisma', {}, {'GNANI_API_KEY': True}) == 'present'
+    assert report.credential_presence('gnani_prisma', {}, {'GNANI_API_KEY': False}) == 'missing'
+
+
 def test_role_allowlists_match_existing_runtime_with_local_speech_support():
     import ast
     tree=ast.parse((ROOT/'src/config/provider_instances.py').read_text())

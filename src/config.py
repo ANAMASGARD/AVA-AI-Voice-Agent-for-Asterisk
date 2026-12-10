@@ -22,7 +22,7 @@ import re
 import structlog
 from urllib.parse import urlparse
 
-from src.gnani_prisma import PrismaConfig
+from src.config.gnani_prisma import PrismaConfig
 from src.utils.diagnostic_paths import DEFAULT_DIAGNOSTIC_TAP_DIR
 from src.media_transport_capabilities import supports_media_websocket, resolve_media_websocket_control
 from src.fish_audio_url import validate_fish_audio_base_url, validate_fish_audio_ws_url

@@ -36,7 +36,7 @@ from ..config import (
 from ..logging_config import get_logger
 from ..config.provider_instances import resolve_secret_value
 from .base import Component, STTComponent, LLMComponent, LLMResponse, TTSComponent
-from src.gnani_prisma import PrismaConfig
+from src.config.gnani_prisma import PrismaConfig
 from .gnani_prisma import PrismaSTTAdapter
 from .deepgram import DeepgramSTTAdapter, DeepgramTTSAdapter
 from .deepgram_flux import DeepgramFluxSTTAdapter

@@ -519,6 +519,7 @@ def observe_accounts(path, *, checked_at=None):
 
 
 _CREDENTIAL_ENV = {
+    'gnani_prisma':'GNANI_API_KEY',
     'deepgram':'DEEPGRAM_API_KEY', 'openai':'OPENAI_API_KEY',
     'openai_realtime':'OPENAI_API_KEY', 'google':'GOOGLE_API_KEY',
     'google_live':'GOOGLE_API_KEY', 'grok':'XAI_API_KEY',
@@ -986,7 +987,7 @@ def combine_config_metadata(main, local):
 # runtime. No arbitrary suffix prefix becomes a recognized implementation.
 _FULL_AGENT_KINDS = frozenset(('local','deepgram','openai_realtime','google_live','elevenlabs_agent','grok'))
 _MODULAR_ROLE_KINDS = {
-    'stt':frozenset(('local','openai','google','deepgram','groq','azure')),
+    'stt':frozenset(('gnani_prisma','local','openai','google','deepgram','groq','azure')),
     'llm':frozenset(('local','ollama','openai','google','telnyx','telenyx','minimax')),
     'tts':frozenset(('local','openai','google','deepgram','groq','azure','elevenlabs','cambai','fishaudio')),
 }
