@@ -38,7 +38,7 @@ from ..config.provider_instances import resolve_secret_value
 from .base import Component, STTComponent, LLMComponent, LLMResponse, TTSComponent
 from .deepgram import DeepgramSTTAdapter, DeepgramTTSAdapter
 from .deepgram_flux import DeepgramFluxSTTAdapter
-from src.gnani_timbre import TimbreConfig
+from src.config.gnani_timbre import TimbreConfig
 from .gnani_timbre import TimbreTTSAdapter
 from .elevenlabs import ElevenLabsTTSAdapter
 from .google import GoogleLLMAdapter, GoogleSTTAdapter, GoogleTTSAdapter

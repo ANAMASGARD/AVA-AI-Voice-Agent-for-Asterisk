@@ -24,7 +24,7 @@ from urllib.parse import urlparse
 
 from src.utils.diagnostic_paths import DEFAULT_DIAGNOSTIC_TAP_DIR
 from src.media_transport_capabilities import supports_media_websocket, resolve_media_websocket_control
-from src.gnani_timbre import TimbreConfig
+from src.config.gnani_timbre import TimbreConfig
 from src.fish_audio_url import validate_fish_audio_base_url, validate_fish_audio_ws_url
 from src.utils.provider_catalog import provider_default, provider_voice_ids
 
