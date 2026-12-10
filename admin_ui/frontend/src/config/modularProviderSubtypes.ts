@@ -183,7 +183,7 @@ const STT_SUBTYPES: ProviderSubtype[] = [
     id: 'gnani_prisma', label: 'Gnani Prisma', description: 'Realtime and buffered speech recognition', yamlType: 'gnani_prisma',
     fields: [
       { key: 'stt_model', label: 'Model', type: 'select', default: providerDefault('gnani_prisma', 'stt_model'), suggestions: modelIds('gnani_prisma', 'stt') },
-      { key: 'language', label: 'Language', type: 'combobox', default: 'en-IN', suggestions: providerModels('gnani_prisma', 'stt')[0].languages },
+      { key: 'language', label: 'Language', type: 'combobox', default: 'en-IN', suggestions: [...(providerModels('gnani_prisma', 'stt')[0].languages ?? []), 'indic-auto'] },
     ],
   },
   {
