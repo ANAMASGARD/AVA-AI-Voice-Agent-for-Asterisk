@@ -8,6 +8,8 @@ Let an operator use Gnani Prisma for transcription, Evon for conversation and Ti
 
 ## Background
 
+[AVA feature request #999](https://github.com/hkjarral/AVA-AI-Voice-Agent-for-Asterisk/issues/999) asks for five models that developers can combine or use separately. The AVR service repositories it links are a different project. Here, AVA owns call media in its engine and selects modular adapters through the pipeline orchestrator.
+
 AVA already has an OpenAI-compatible chat adapter. On upstream commit `311edd53`, configuring the official Gnani base URL and Evon model worked for a normal answer, streamed tokens and an in-call tool request. The Admin connection test returned HTTP 404 on model discovery. [Evon's compatibility guide](https://docs.gnani.ai/api/LLM/openai-compatibility.md) lists Chat Completions as its only endpoint. The speech services use different wire protocols and need their own adapters.
 
 ## Design
