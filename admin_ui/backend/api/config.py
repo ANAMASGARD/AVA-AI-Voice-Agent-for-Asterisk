@@ -792,12 +792,12 @@ def _modular_validation_key(provider_name: str, provider_config: Dict[str, Any],
         return inline
     prefix = re.sub(r"_(stt|llm|tts)$", "", provider_name, flags=re.IGNORECASE).upper()
     kind = str(provider_config.get("type") or "").strip().lower()
-    if kind == "gnani_timbre":
-        return str(env_lookup("GNANI_API_KEY") or "").strip()
     names = [f"{prefix}_API_KEY"]
     canonical = {"groq": "GROQ_API_KEY", "telnyx": "TELNYX_API_KEY", "telenyx": "TELNYX_API_KEY", "minimax": "MINIMAX_API_KEY"}.get(kind)
     if canonical:
         names.append(canonical)
+    if kind == "gnani_timbre":
+        return str(env_lookup("GNANI_API_KEY") or "").strip()
     for name in names:
         value = str(env_lookup(name) or "").strip()
         if value:
@@ -2441,9 +2441,6 @@ async def test_provider_connection(request: ProviderTestRequest):
                 provider_config['chat_base_url'] = 'https://api.groq.com/openai/v1'
         # Explicit modular types take precedence over names and full-agent
         # leftover fields. Test the submitted form, not the persisted provider.
-        if provider_type == "gnani_timbre":
-            from services.gnani_timbre_validation import verify_timbre
-            return await verify_timbre(provider_config, _modular_validation_key(provider_name, provider_config))
         if provider_type in MODULAR_HTTP_KINDS:
             # Let the scoped resolver interpret the original whole-key reference.
             # The legacy form substituter treats ':-'/':=' defaults differently.
@@ -2456,6 +2453,9 @@ async def test_provider_connection(request: ProviderTestRequest):
                 provider_name, provider_config, api_key,
                 exercise_chat=provider_type in ('telnyx', 'telenyx'),
             )
+        if provider_type == "gnani_timbre":
+            from services.gnani_timbre_validation import verify_timbre
+            return await verify_timbre(provider_config, _modular_validation_key(provider_name, provider_config))
         # Saved provider instances may keep credentials in owner-only files.
         # Resolve the key in memory for this verification request without ever
         # returning it to the browser or writing it back into YAML.
@@ -4366,12 +4366,6 @@ async def _verify_provider_credentials(provider_key: str, provider_cfg: Dict[str
     from services.checklist import note_http_verification
 
     helpers = _provider_instances_module()
-    if kind == "gnani_timbre":
-        from services.gnani_timbre_validation import verify_timbre
-        result = await verify_timbre(provider_cfg, _modular_validation_key(provider_key, provider_cfg))
-        if not result["success"]:
-            raise HTTPException(status_code=400, detail=result["message"])
-        return {"status": "success", "message": result["message"], "validation_level": result["validation_level"]}
     if kind in {"openai", "telnyx", "telenyx", "minimax"}:
         effective_config = {**provider_cfg, "type": kind}
         api_key = _modular_validation_key(provider_key, effective_config)
@@ -4382,6 +4376,12 @@ async def _verify_provider_credentials(provider_key: str, provider_cfg: Dict[str
             "status": "success", "message": result["message"],
             "endpoint": result["endpoint"], "validation_level": result["validation_level"],
         }
+    if kind == "gnani_timbre":
+        from services.gnani_timbre_validation import verify_timbre
+        result = await verify_timbre(provider_cfg, _modular_validation_key(provider_key, provider_cfg))
+        if not result["success"]:
+            raise HTTPException(status_code=400, detail=result["message"])
+        return {"status": "success", "message": result["message"], "validation_level": result["validation_level"]}
     legacy_env_names = {
         "openai_realtime": ("OPENAI_API_KEY",),
         "openai": (f"{provider_key.rsplit('_llm', 1)[0].upper()}_API_KEY", "OPENAI_API_KEY"),
